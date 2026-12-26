@@ -203,7 +203,17 @@ textarea:focus{outline:1px solid var(--a)}
  #duration{width:100%}
  .slider span{font-size:12px}
 }
-#mobileID{display:block;margin-top:10px}@media(min-width:791px){#mobileID{display:none}}</style>
+#mobileID{display:block;margin-top:10px}@media(min-width:791px){#mobileID{display:none}}
+.usage{margin-top:16px;border:1px solid var(--edge);border-radius:16px;background:#0a1525;padding:16px clamp(14px,2vw,24px)}
+.usage h2{display:flex;align-items:center;gap:10px;font-size:15px;margin:0 0 10px;line-height:1.5}
+.usage h2::after{content:"BETA";letter-spacing:.1em;font-size:10px;color:var(--a);padding:2px 7px;border:1px solid #24635f;border-radius:20px}
+.usage [role=region]{max-height:12em;overflow-y:auto;scrollbar-color:#466582 #101d31;scrollbar-width:thin;padding-right:12px;font-size:14px}
+.usage [role=region]:focus-visible{outline:2px solid var(--a);outline-offset:4px}
+.usage p{font-size:inherit;line-height:1.8;color:#b7c9df;max-width:84ch}
+.usage p+p{margin-top:.75em}
+html[lang=ja] .usage[lang=en],html[lang=en] .usage[lang=ja]{display:none}
+@media print{.usage [role=region]{max-height:none;overflow:visible}}
+</style>
 <main class="listening"><div id="stage"><header><svg viewBox="0 0 84 78"><defs><linearGradient id="l" x2=".35" y2="1"><stop stop-color="#acfff0"/><stop offset=".55" stop-color="#0ae0bf"/><stop offset="1" stop-color="#419cd5"/></linearGradient><linearGradient id="r"><stop stop-color="#48cae4"/><stop offset="1" stop-color="#b08df6"/></linearGradient></defs><path d="M45 10L12 58Q6 69 22 67" fill="none" stroke="url(#l)" stroke-width="17" stroke-linecap="round"/><path d="M10 61Q14 65 25 61L57 52Q75 48 81 65Q84 79 69 75Q66 68 57 69L24 76Q9 78 10 61" fill="url(#r)"/></svg><div><h1><b>After</b>coherence</h1><small>Cinematic Ambient Generator · v0.85</small></div><div class="pill" id="seed"><span class="seedText">Seed ID　</span><span id="seedNumber"></span></div><button id="lang" aria-label="Language">JP</button></header>
 <section><div id="scope"><div id="plot"><canvas id="viz" aria-hidden="true"></canvas></div><div class="head overlay"><span id="status" class="pill"></span><span class="pill" id="meta"></span><button id="visual" aria-controls="viz"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-linecap="round" stroke-width="2" fill="none"><path d="M2 8v4M6 4v12M10 2v16M14 6v8M18 8v4"/></svg><span id="vizLabel">Visualizer</span></button></div></div>
 <div class="tools"><button class="blue" id="play">Play</button><button id="stop">Stop</button><button id="loop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11V9a3 3 0 013-3h14m-4-4 4 4-4 4m5 3v2a3 3 0 01-3 3H4m4 4-4-4 4-4"/></svg>Loop</button><button class="violet" id="gen">✦　Generate Take</button><label id="duration">Length<select id="length"></select></label></div>
@@ -222,7 +232,26 @@ textarea:focus{outline:1px solid var(--a)}
 <details id="pianoPanel"><summary>Piano · Arpeggios</summary>
 <div class="grid" id="pianoBlock"><div><label id="arpVoice">Sound<select id="arpChoice" aria-label="Arpeggio sound"></select></label><p>Soft upper-register phrases occasionally speed up or slow down independently of the beat. Increase Occurrence for more frequent phrases.</p><div id="pianoParams"></div><p id="phraseInfo"></p></div><div id="pianoTone"></div></div></details>
 <details><summary>Expression &amp; effects</summary><div class="grid"><div id="expr"><h2>Performance</h2></div><div id="fx"><h2>Sound</h2></div></div></details>
-<footer><button id="hist">History</button><button id="load">Load</button><button id="save">Save</button><button class="violet" id="export">↑　Export</button></footer><div class="credit"><span>Concept &amp; Direction by aibadaisuke</span><i> · </i><span>Developed with Codex</span></div>
+<footer><button id="hist">History</button><button id="load">Load</button><button id="save">Save</button><button class="violet" id="export">↑　Export</button></footer>
+<div class="usage" lang="ja"><h2 id="usage-ja">生成された音楽の利用について</h2><div role="region" aria-labelledby="usage-ja" tabindex="0">
+<p>Aftercoherenceは、音楽を生成して聴くことを楽しんだり、創作のためのアイデアや素材を得たりすることを目的とした、実験的な音楽生成ツールです。</p>
+<p>現在はベータ版のため、個人的な鑑賞や創作活動の範囲でお楽しみいただくことを推奨します。</p>
+<p>生成された楽曲をそのまま商用利用すること、収益化すること、音楽配信サービス等で配信することは推奨していません。</p>
+<p>一方、生成された音楽やMIDIをもとに、利用者自身が編曲、演奏、編集などの創作的な加工を加えた作品については、商用・非商用を問わずご利用いただけます。</p>
+<p>Aftercoherenceおよび開発者のクレジット表記は不要であり、推奨していません。</p>
+<p>自動生成の性質上、生成された楽曲が他の楽曲と類似する可能性があります。楽曲の独自性や第三者の権利を侵害しないことについて、開発者は保証しません。</p>
+<p>本ガイドラインは、今後の開発状況に応じて変更される場合があります。</p>
+</div></div>
+<div class="usage" lang="en"><h2 id="usage-en">Use of Generated Music</h2><div role="region" aria-labelledby="usage-en" tabindex="0">
+<p>Aftercoherence is an experimental tool for generating music to listen to and enjoy, or to use as inspiration and material for your own creative work.</p>
+<p>During the beta period, we recommend using Aftercoherence for personal listening and creative exploration.</p>
+<p>We do not recommend using unmodified tracks commercially, monetizing them, or distributing them through music streaming services or similar platforms.</p>
+<p>You may use works based on the generated audio or MIDI for both commercial and noncommercial purposes if you add your own creative contribution through arrangement, performance, editing, or similar work.</p>
+<p>Crediting Aftercoherence or its developer is neither required nor recommended.</p>
+<p>Automatically generated music may resemble other works. The developer does not guarantee that generated tracks are original or free from third-party rights claims.</p>
+<p>These guidelines may change as development progresses.</p>
+</div></div>
+<div class="credit"><span>Concept &amp; Direction by aibadaisuke</span><i> · </i><span>Developed with Codex</span></div>
 <input type="file" hidden id="file" accept=".json">
 <dialog id="dlg"><div class="head"><h2 id="heading"></h2><button id="close" aria-label="Close">×</button></div><div id="content"></div></dialog><div id="notice" role="status"></div></main>
 <script>
