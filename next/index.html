@@ -1,4 +1,4 @@
-<!doctype html><html lang="en" translate="no"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aftercoherence 0.86</title>
+<!doctype html><html lang="en" translate="no"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aftercoherence 0.87</title>
 <style>
 *{box-sizing:border-box}html{color-scheme:dark;background:#060b15}body{margin:0;color:#edf4ff;background:radial-gradient(ellipse at 8% 0%,#0b383b88,transparent 46%),radial-gradient(ellipse at 94% 9%,#42206766,transparent 45%),#070e1b;background-attachment:fixed;font:15px/1.4 system-ui,sans-serif;--a:#64f6df;--edge:#32475e;--dim:#a8b9d2}
 main{max-width:1200px;padding:0 24px 36px;margin:auto}header,.row,.head,.tools,.bar,label,.track,.item{display:flex;align-items:center;gap:12px}header{padding:24px 4px;gap:16px}h1,h2,p{margin:0}h1{font-size:clamp(23px,3vw,36px);font-weight:350;line-height:1.2}h1 b{letter-spacing:1px}small,p{font-size:13px;color:var(--dim)}header svg{width:72px;filter:drop-shadow(0 0 16px #43ffde42)}#seed{margin-left:auto;color:var(--a);font-variant-numeric:tabular-nums}section,article,details,footer,dialog{border:1px solid var(--edge);border-radius:21px;background:linear-gradient(115deg,#0c1d2cda,#141c34e8);box-shadow:inset 0 1px #ffffff08,0 9px 24px #0002;padding:22px 26px;min-width:0}
@@ -242,7 +242,7 @@ html[lang=ja] .usage[lang=en],html[lang=en] .usage[lang=ja]{display:none}
 .channel output{grid-row:2;grid-column:3}
 }
 </style>
-<main class="listening"><div id="stage"><header><svg viewBox="0 0 84 78"><defs><linearGradient id="l" x2=".35" y2="1"><stop stop-color="#acfff0"/><stop offset=".55" stop-color="#0ae0bf"/><stop offset="1" stop-color="#419cd5"/></linearGradient><linearGradient id="r"><stop stop-color="#48cae4"/><stop offset="1" stop-color="#b08df6"/></linearGradient></defs><path d="M45 10L12 58Q6 69 22 67" fill="none" stroke="url(#l)" stroke-width="17" stroke-linecap="round"/><path d="M10 61Q14 65 25 61L57 52Q75 48 81 65Q84 79 69 75Q66 68 57 69L24 76Q9 78 10 61" fill="url(#r)"/></svg><div><h1><b>After</b>coherence</h1><small>Cinematic Ambient Generator · v0.86</small></div><div class="pill" id="seed"><span class="seedText">Seed ID　</span><span id="seedNumber"></span></div><button id="lang" aria-label="Language">JP</button></header>
+<main class="listening"><div id="stage"><header><svg viewBox="0 0 84 78"><defs><linearGradient id="l" x2=".35" y2="1"><stop stop-color="#acfff0"/><stop offset=".55" stop-color="#0ae0bf"/><stop offset="1" stop-color="#419cd5"/></linearGradient><linearGradient id="r"><stop stop-color="#48cae4"/><stop offset="1" stop-color="#b08df6"/></linearGradient></defs><path d="M45 10L12 58Q6 69 22 67" fill="none" stroke="url(#l)" stroke-width="17" stroke-linecap="round"/><path d="M10 61Q14 65 25 61L57 52Q75 48 81 65Q84 79 69 75Q66 68 57 69L24 76Q9 78 10 61" fill="url(#r)"/></svg><div><h1><b>After</b>coherence</h1><small>Cinematic Ambient Generator · v0.87</small></div><div class="pill" id="seed"><span class="seedText">Seed ID　</span><span id="seedNumber"></span></div><button id="lang" aria-label="Language">JP</button></header>
 <section><div id="scope"><div id="plot"><canvas id="viz" aria-hidden="true"></canvas></div><div class="head overlay"><span id="status" class="pill"></span><span class="pill" id="meta"></span><button id="visual" aria-controls="viz"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-linecap="round" stroke-width="2" fill="none"><path d="M2 8v4M6 4v12M10 2v16M14 6v8M18 8v4"/></svg><span id="vizLabel">Visualizer</span></button></div></div>
 <div class="tools"><button class="blue" id="play">Play</button><button id="stop">Stop</button><button id="loop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11V9a3 3 0 013-3h14m-4-4 4 4-4 4m5 3v2a3 3 0 01-3 3H4m4 4-4-4 4-4"/></svg>Loop</button><button class="violet" id="gen">✦　Generate Take</button><label id="duration">Length<select id="length"></select></label></div>
 <div class="bar" id="sections"></div><div class="row"><span id="clock">0:00</span><input type="range" id="seek" aria-label="Playback position" value="0" min="0" step=".01"><span id="end"></span></div></section></div>
@@ -293,7 +293,7 @@ const autoCount=names.map((list,i)=>i===5?4:list.length)
 function arpLabel(z){return z===4?'Marimba':z===5?'Guitar':'Piano'}
 const levels=[40,65,50,10,24,30,18]
 const audible=(p,i)=>p.solo.includes(true)?p.solo[i]:!p.mute[i]
-let P={version:4,mute:each(i=>i===6),solo:each(()=>false),transpose:0,custom:"",hold:0,appVersion:'0.86',id:random(),mood:0,loop:false,sounds:each(()=>0),guide:null,locks:each(()=>false)},song,historyList=[],stars=[],timer
+let P={version:4,mute:each(i=>i===6),solo:each(()=>false),transpose:0,custom:"",hold:0,appVersion:'0.87',id:random(),mood:0,loop:false,sounds:each(()=>0),guide:null,locks:each(()=>false)},song,historyList=[],stars=[],timer
 P.seeds=each(i=>P.id+i);P.harmony=P.id
 const controls={},liveKeys=new Set(),presets=[[39,26,72,65,31],[16,12,43,80,20],[58,33,86,56,42],[74,46,97,42,52]]
 function note(s){$('notice').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('notice').textContent='',3500)}
@@ -601,7 +601,14 @@ function resources(c){
 // and a soundboard response. Cache the result for live and offline playback.
 function pianoKey(c,z,n){
  const keys=resources(c).keys,id=z*128+n
- if(!keys.has(id)){
+ if(keys.has(id)){
+  const hit=keys.get(id)
+  keys.delete(id);keys.set(id,hit)
+  return hit
+ }
+ // Keep at most 32 decoded keys (~7.6 MiB). Playing sources retain their own buffers.
+ if(keys.size>=32)keys.delete(keys.keys().next().value)
+ {
   const rate=24000,buffer=c.createBuffer(1,rate*2.6,rate),data=buffer.getChannelData(0)
   const hz=440*2**((n-69)/12),rand=rng(2741+n)
   
@@ -692,23 +699,62 @@ function steelBuffer(c){
  return cache.steel
 }
 function graph(c,s,dest){
-let deferred=[]
-let p=s.p,inputs=[],vol=[],sources=new Set(),g=(a=1)=>{let n=c.createGain();n.gain.value=a;return n},bus=g(),master=g(),lp=c.createBiquadFilter(),out=g(1.45),filter=c.createBiquadFilter(),wet=g(),echo=g(),feedback=g(),del=c.createDelay(4),rev=c.createConvolver(),split=c.createChannelSplitter(2),merge=c.createChannelMerger(2),direct=g(),cross=g()
+let deferred=[],disposed=false
+let p=s.p,inputs=[],vol=[],sources=new Set(),g=(a=1)=>{let n=c.createGain();n.gain.value=a;return n},bus=g(),master=g(),lp=c.createBiquadFilter(),out=g(1.45),filter=c.createBiquadFilter(),wet=g(),echo=g(),feedback=g(),split=c.createChannelSplitter(2),merge=c.createChannelMerger(2),direct=g(),cross=g()
 const {noise,ir}=resources(c)
 function stereo(node){node.channelCount=2;node.channelCountMode='explicit';return node}
-stereo(bus);stereo(del)
+stereo(bus)
+bus.connect(lp);lp.connect(split)
+// A silent return fades out before its branch is disconnected. Re-enabling
+// during that interval cancels teardown, preserving the existing tail.
+const branches=[]
+function branch(start){
+ const part={stop:null,timer:0}
+ branches.push(part)
+ return on=>{
+  if(on){
+   clearTimeout(part.timer);part.timer=0
+   if(!part.stop)part.stop=start()
+  }else if(part.stop&&!part.timer){
+   part.timer=setTimeout(()=>{part.timer=0;part.stop?.();part.stop=null},260)
+  }
+ }
+}
 each(i=>{inputs[i]=stereo(g());vol[i]=g();inputs[i].connect(vol[i]).connect(bus)})
-if(p.sounds[4]===3)vol[4].connect(del);vol[1].connect(del);del.delayTime.value=s.B*ratio(p);del.connect(echo).connect(bus)
-filter.frequency.value=2450;del.connect(filter).connect(feedback)
-if(p.ping){let a=c.createChannelSplitter(2),b=c.createChannelMerger(2);feedback.connect(a);a.connect(b,0,1);a.connect(b,1,0);b.connect(del)}else feedback.connect(del)
-// Piano repeats are isolated from the melody feedback loop.
-let pianoSend=g(),pianoRepeat=c.createDelay(4),pianoTone=c.createBiquadFilter(),pianoRoom=g()
-pianoRepeat.delayTime.value=s.B*[.5,.75,1,1.5][p.pTime]
-pianoTone.frequency.value=2350
-vol[5].connect(pianoRepeat).connect(pianoTone).connect(pianoSend).connect(bus)
-vol[5].connect(pianoRoom).connect(rev)
-pianoRoom.gain.value=p.sounds[5]===3?.84:0
-rev.buffer=ir;bus.connect(rev).connect(wet).connect(lp);bus.connect(lp);lp.connect(split)
+const pianoSend=g(),pianoRoom=g(p.sounds[5]===3?.84:0)
+wet.connect(lp);echo.connect(bus);pianoSend.connect(bus)
+const room=branch(()=>{
+ const rev=c.createConvolver()
+ rev.buffer=ir
+ bus.connect(rev).connect(wet)
+ if(p.sounds[5]===3)vol[5].connect(pianoRoom).connect(rev)
+ return ()=>{
+  bus.disconnect(rev);rev.disconnect()
+  if(roomEnabled){vol[5].disconnect(pianoRoom);pianoRoom.disconnect()}
+ }
+})
+const roomEnabled=p.sounds[5]===3
+const repeat=branch(()=>{
+ const delay=c.createDelay(4),tone=c.createBiquadFilter()
+ delay.delayTime.value=s.B*[.5,.75,1,1.5][p.pTime];tone.frequency.value=2350
+ vol[5].connect(delay).connect(tone).connect(pianoSend)
+ return ()=>{vol[5].disconnect(delay);delay.disconnect();tone.disconnect()}
+})
+const echoes=branch(()=>{
+ const del=stereo(c.createDelay(4)),senders=p.sounds[4]===3?[vol[1],vol[4]]:[vol[1]]
+ senders.forEach(n=>n.connect(del))
+ del.delayTime.value=s.B*ratio(p);del.connect(echo)
+ filter.frequency.value=2450;del.connect(filter).connect(feedback)
+ let a,b
+ if(p.ping){
+  a=c.createChannelSplitter(2);b=c.createChannelMerger(2)
+  feedback.connect(a);a.connect(b,0,1);a.connect(b,1,0);b.connect(del)
+ }else feedback.connect(del)
+ return ()=>{
+  senders.forEach(n=>n.disconnect(del));feedback.disconnect()
+  a?.disconnect();b?.disconnect();del.disconnect();filter.disconnect()
+ }
+})
 for(let i=0;i<2;i++){let a=g(),b=g();split.connect(a,i);split.connect(b,i);a.connect(merge,0,i);b.connect(merge,0,1-i);(i?cross:direct).pair=[a,b]}
 let limit=c.createDynamicsCompressor();limit.threshold.value=-9;limit.ratio.value=5;limit.knee.value=6;limit.attack.value=.004
 const protect=c.createDynamicsCompressor(),guard=c.createWaveShaper()
@@ -716,7 +762,14 @@ protect.threshold.value=-1.8;protect.ratio.value=20;protect.attack.value=.001;pr
 guard.curve=safetyCurve
 const levelBus=g()
 merge.connect(out).connect(limit).connect(protect).connect(guard).connect(levelBus).connect(master).connect(dest)
+const targets=new Map()
 function mix(init=false){
+ if(disposed)return
+ const enabled=i=>audible(p,i)&&p['v'+i]>0
+ room(p.verb>0)
+ repeat(p.pDelay>0&&enabled(5))
+ echoes(p.delay>0&&(enabled(1)||(p.sounds[4]===3&&enabled(4))))
+
  if(!init&&deferred.length){
   const now=c.currentTime+.005
   deferred=deferred.filter(({e,t,skip})=>{
@@ -726,10 +779,14 @@ function mix(init=false){
    return false
   })
  }
-function set(param,x){if(init)param.value=x;else param.setTargetAtTime(x,c.currentTime,.025)}
+function set(param,x,time=.025){
+ if(targets.get(param)===x)return
+ targets.set(param,x)
+ if(init)param.value=x
+ else param.setTargetAtTime(x,c.currentTime,time)
+}
 vol.forEach((a,i)=>set(a.gain,audible(p,i)?p['v'+i]/100:0))
-if(init)levelBus.gain.value=p.volume/100
-else if(levelBus.gain.value!==p.volume/100)levelBus.gain.setTargetAtTime(p.volume/100,c.currentTime,levelBus.gain.value<p.volume/100?.11:.017)
+set(levelBus.gain,p.volume/100,levelBus.gain.value<p.volume/100?.11:.017)
 set(pianoSend.gain,p.pDelay*.008);set(lp.frequency,450+11500*(p.tone/100)**2);set(wet.gain,p.verb*.013);set(echo.gain,p.delay*.009);set(feedback.gain,p.feedback/100)
 for(let e of [direct,cross]){set(e.pair[0].gain,.5+p.width*.005);set(e.pair[1].gain,.5-p.width*.005)}
 }
@@ -749,7 +806,7 @@ q.pan.value=pan;env.connect(q).connect(inputs[i])
 let pending=0
 function run(o,offset=0){
  pending++;sources.add(o)
- o.onended=()=>{sources.delete(o);o.disconnect();if(!--pending){env.disconnect();q.disconnect()}}
+ o.onended=()=>{o.onended=null;sources.delete(o);o.disconnect();if(!--pending){env.disconnect();q.disconnect()}}
  o.start(t,offset);o.stop(end)
 }
 function osc(type,mul,amp,detune=0,side=0){
@@ -808,12 +865,22 @@ else v*=Math.exp(-5*x/decay)*Math.min(1,(d-x)*15)
 if(i===3){let periods=Math.max(1,Math.round(s.D/p.period));v*=1-p.depth*.005*(1+Math.sin(2*Math.PI*((e.t+x)*periods/s.D+p.seeds[3]*.01)))}
 return Math.max(0,a*v)
 }
+// Recover sustained voices after a missed scheduler deadline without a step.
 let points=[skip,d,attack,d-release]
+if(skip>0)points.push(Math.min(d,skip+.008))
 if(!release||i===3)for(let x=attack;x<d;x+=i===3?.12:Math.max(.012,x*.25))points.push(x)
-env.gain.setValueAtTime(level(skip),t)
+env.gain.setValueAtTime(skip>0?0:level(skip),t)
 for(let x of points.sort((a,b)=>a-b))if(x>skip&&x<=d)env.gain.linearRampToValueAtTime(level(x),t+x-skip)
 }
-return {voice,queue,master,mix,kill(){deferred=[];master.disconnect();feedback.disconnect();for(let o of sources){o.onended=null;o.stop();o.disconnect()}sources.clear()}}
+return {voice,queue,master,mix,kill(){
+ if(disposed)return
+ disposed=true;deferred=[];targets.clear()
+ master.disconnect()
+ for(const part of branches){clearTimeout(part.timer);part.stop?.();part.stop=null}
+ for(const o of sources){o.onended=null;o.stop();o.disconnect()}
+ sources.clear()
+ for(const node of [...inputs,...vol,bus,wet,echo,pianoSend,lp,split,merge,out,limit,protect,guard,levelBus,...direct.pair,...cross.pair])node.disconnect()
+}}
 }
 function schedule(g,s,from,to,origin,resume=false){
  // Binary search avoids scanning the whole score again at every refill.
@@ -836,15 +903,23 @@ else if(resume&&u+e.d>from)g.queue(e,origin+from,from-u)
 let ctx,output,analyser,active,offset=0,origin,next,job,visualOn=true
 try{visualOn=localStorage.getItem('luminaVisualizer')!=='off'}catch{}
 function position(){return active?Math.max(0,ctx.currentTime-origin):offset}
-let preview=null
+let preview=null,idleTimer
+function pauseWhenIdle(){
+ clearTimeout(idleTimer)
+ if(!ctx||active||preview)return
+ idleTimer=setTimeout(()=>{
+  if(!active&&!preview&&ctx.state==='running')ctx.suspend().catch(()=>{})
+ },1200)
+}
 function stopPreview(){
  if(!preview)return
  const old=preview;preview=null
  clearTimeout(old.timer);pressed($('hear'+old.i),false)
  old.audio.master.gain.setTargetAtTime(0,ctx.currentTime,.009)
- setTimeout(()=>old.audio.kill(),90)
+ setTimeout(()=>old.audio.kill(),90);pauseWhenIdle()
 }
 function ensureContext(){
+ clearTimeout(idleTimer)
  if(!ctx){
   ctx=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'playback'})
   output=ctx.createGain();output.connect(ctx.destination);attachAnalyser()
@@ -885,6 +960,7 @@ function halt(reset=true){
  }
  $('play').textContent='Play';$('play').classList.remove('playing')
  if(song)updateTransport()
+ pauseWhenIdle()
 }
 function play(){
  try{
@@ -898,21 +974,25 @@ function play(){
    a.setValueAtTime(1,Math.max(now+.081,origin+song.D-3))
    a.linearRampToValueAtTime(0,Math.max(now+.082,origin+song.D))
   }
-  // Schedule by the audio clock. A long lookahead tolerates timer throttling.
   next=offset+5;schedule(active,song,offset,next,origin,true)
-  job=setInterval(()=>{
-   const t=position()
-   if(!P.loop&&t>=song.D)return halt()
-   if(next-t<4){
-    const late=next<t,from=late?t+.04:next
-    next=t+6
-    schedule(active,song,from,next,origin,late)
-   }
-   updateTransport()
-  },125)
+  job=setInterval(refill,125)
+  if(document.hidden)refill()
   $('play').textContent='Pause';$('play').classList.add('playing')
   updateTransport()
  }catch(e){halt();note('Audio unavailable. Open in a recent browser.');console.error(e)}
+}
+// Keep one score. Only reserve a bounded window of Web Audio sources.
+function refill(){
+ if(!active)return
+ const t=position()
+ if(!P.loop&&t>=song.D)return halt()
+ const horizon=document.hidden?12:5
+ if(next-t<horizon-1){
+  const late=next<t,from=late?t+.04:next
+  next=t+horizon
+  schedule(active,song,from,next,origin,late)
+ }
+ if(!document.hidden)updateTransport()
 }
 function rebuild(reset=false){
 let playing=!!active
@@ -939,14 +1019,15 @@ function updateTransport(){
  const status=active?(ja?'再生中 · ':'Playing · ')+list[index].textContent:offset?(ja?'一時停止中':'Paused'):(ja?'待機中':'Ready')
  if($('status').textContent!==status){$('status').textContent=status;$('status').classList.toggle('live',!!active)}
  for(let i=0;i<list.length;i++)list[i].classList.toggle('current',!!(active||offset)&&i===index)
- if(!dragging){$('seek').value=t;paint($('seek'))}
+ if(!dragging&&Math.abs(+$('seek').value-t)>.004){$('seek').value=t;paint($('seek'))}
  let text=clock(dragging?+$('seek').value:t)
  if($('clock').textContent!==text)$('clock').textContent=text
 }
 function attachAnalyser(){
  if(!ctx)return
- if(!visualOn&&analyser){output.disconnect(analyser);analyser=null}
- if(visualOn&&!analyser){
+ const needed=visualOn&&inView&&!document.hidden&&!$('dlg').open
+ if(!needed&&analyser){output.disconnect(analyser);analyser=null}
+ if(needed&&!analyser){
   // Analysis is a tap. Changing it cannot interrupt the direct output path.
   analyser=ctx.createAnalyser();analyser.fftSize=2048
   output.connect(analyser)
@@ -967,19 +1048,23 @@ function sizePlot(){
  const w=plot.clientWidth,h=plot.clientHeight
  if(!visualOn||!w||!h)return
  const ratio=Math.min(window.devicePixelRatio||1,2,2048/w,1440/h,Math.sqrt(1350000/(w*h)))
+ if(view&&view.w===w&&view.h===h&&view.ratio===ratio)return
  canvas.width=Math.max(1,Math.floor(w*ratio))
  canvas.height=Math.max(1,Math.floor(h*ratio))
  c.setTransform(canvas.width/w,0,0,canvas.height/h,0,0)
  c.lineJoin='round'
  const n=Math.min(360,Math.max(112,Math.ceil(w/4)))
  const count=Math.min(196,Math.max(48,Math.floor(w/7)))
- view={w,h,n,count,
+ view={w,h,n,count,ratio,
    aqua:gradient(w,['#0faeaf','#51ffe6','#66dfff','#877eff','#b095ff']),
    violet:gradient(w,['#289fcb','#6c9fff','#ae87fe','#c793ff','#8c70ee']),
    spectrum:gradient(w,['#21dcbd','#4fcddc','#7699ed','#b887f6','#9b75ed'])}
  bands.fill(0)
 }
+let drawTimer
 function redraw(){
+ clearTimeout(drawTimer)
+ attachAnalyser()
  cancelAnimationFrame(raf)
  raf=0
  if(visualOn&&inView&&!document.hidden&&!$('dlg').open){
@@ -997,7 +1082,13 @@ if('IntersectionObserver' in window){
   }
  }).observe($('scope'))
 }
-document.addEventListener('visibilitychange',redraw)
+document.addEventListener('visibilitychange',()=>{
+ redraw()
+ if(active){
+  if(!document.hidden&&ctx.state!=='running')ctx.resume().catch(()=>{})
+  refill()
+ }
+})
 $('dlg').addEventListener('close',redraw)
 function setVisualizer(on){
  visualOn=on
@@ -1053,9 +1144,12 @@ function drawRibbon(layer,t){
 }
 function frame(time){
  if(!visualOn||!inView||document.hidden||$('dlg').open)return
- raf=requestAnimationFrame(frame)
- if(!view||time-last<(reduceMotion.matches?125:active?1000/24:1000/12)-.5)return
- last=time
+ const period=reduceMotion.matches?125:active?1000/24:1000/12
+ // Sleep between drawing deadlines instead of polling every display refresh.
+ const due=last<0||Math.abs(time-last-period)>20?time:last+period
+ last=due
+ drawTimer=setTimeout(()=>{raf=requestAnimationFrame(frame)},Math.max(0,due+period-performance.now()-9))
+ if(!view)return
  const {w,h,n,count,spectrum}=view
  const t=reduceMotion.matches?0:time*.00073
  const live=!!(active&&analyser)
@@ -1114,7 +1208,7 @@ function migrate(p){
 function valid(p){return p&&p.version===4&&[p.mute,p.solo].every(a=>Array.isArray(a)&&a.length===7&&a.every(v=>typeof v==="boolean"))&&Number.isInteger(p.transpose)&&Math.abs(p.transpose)<=3&&[0,1,2,4,8].includes(p.hold)&&typeof p.custom==="string"&&(!p.custom||good(p.custom))&&(p.guide===null||Number.isSafeInteger(p.guide))&&[p.id,p.harmony].every(Number.isSafeInteger)&&typeof p.loop==='boolean'&&Number.isInteger(p.mood)&&!!moods[p.mood]&&[p.seeds,p.sounds,p.locks].every(a=>Array.isArray(a)&&a.length===7)&&p.seeds.every(Number.isSafeInteger)&&p.locks.every(v=>typeof v==='boolean')&&p.sounds.every((v,i)=>Number.isInteger(v)&&!!names[i][v])&&Object.entries(controls).every(([k,[a,b]])=>Number.isInteger(p[k])&&p[k]>=a&&p[k]<=b)}
 try{let lib=JSON.parse(localStorage.getItem('ac86')||localStorage.getItem('ac85')||localStorage.getItem('lumina2')||localStorage.getItem('lumina1'));if(lib){historyList=lib.historyList.map(migrate).filter(valid);stars=lib.stars.map(migrate).filter(valid)}}catch{}
 function keep(){historyList=[copy(P),...historyList.filter(x=>x.id!==P.id)].slice(0,20);persist()}
-function restore(p){let legacy=p?.version===1;p=migrate(p);if(!valid(p))return note('Invalid Aftercoherence project.');keep();dirty=false;P=copy(p);P.appVersion='0.86';rebuild(true);$('dlg').close();if(legacy)note('Legacy project loaded. Piano starts muted.' )}
+function restore(p){let legacy=p?.version===1;p=migrate(p);if(!valid(p))return note('Invalid Aftercoherence project.');keep();dirty=false;P=copy(p);P.appVersion='0.87';rebuild(true);$('dlg').close();if(legacy)note('Legacy project loaded. Piano starts muted.' )}
 $('gen').onclick=()=>{
 keep();P.id=random()
 if(!P.locks[6]&&!P.locks[5]&&!P.locks.slice(0,3).some(Boolean))P.harmony=P.id
@@ -1156,14 +1250,14 @@ function fileStem(){
 function download(data,ext,type){
 let a=document.createElement('a');a.href=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type}));a.download=fileStem()+'.'+ext;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),120000)
 }
-$('save').onclick=()=>{keep();download(JSON.stringify({...P,appVersion:"0.86"}),'json','application/json')}
+$('save').onclick=()=>{keep();download(JSON.stringify({...P,appVersion:"0.87"}),'json','application/json')}
 $('load').onclick=()=>$('file').click()
 $('file').onchange=async e=>{try{let f=e.target.files[0];if(!f)return;if(f.size>100000)throw Error();restore(JSON.parse(await f.text()))}catch{note('Cannot open project. Choose a Aftercoherence JSON file.')}finally{e.target.value=''}}
 $('arpVoice').remove()
 rebuild();setVisualizer(visualOn);updateTransport()
 const bytes=s=>Array.from(new TextEncoder().encode(s)),be=n=>[n>>>24,n>>>16&255,n>>>8&255,n&255],le=n=>be(n).reverse(),short=n=>le(n).slice(0,2)
 function midi(){
-let {D,B,events}=song,tempo=Math.round(B*1e6),tick=t=>Math.round(t*480/B),tracks=[],gm=[[90,92,99,49],[5,11,47,46],[39,40,90],[123,123,123],[1,15,1,81],[1,2,1,1,13,25],[15,115,1]],txt=['Aftercoherence 0.86   /   Seed '+P.id,(styles[P.style])+' · '+moods[P.mood]+' · '+song.key+' · '+clock(D)+' · '+(60/B).toFixed(3)+' BPM','Loop: '+P.loop,'Source: '+(P.custom?'Custom':'Auto'),'Chord duration (bars): '+(P.hold||(P.style?1:2)),'Original key / root: '+song.baseKey,'Transpose: '+signed(P.transpose)+' st',...(P.custom?['Input: '+P.custom,'Input transposed: '+parse(P.custom).map(c=>trans(c.name,P.transpose)).join(' | ')]:[]),'Original: '+song.original.join(' | '),'Chords: '+song.chords.join(' | '),'Master Volume: '+P.volume+'%','Acoustics: '+$('preset').value+' | Width '+P.width+'% | Reverb '+P.verb+'% | Brightness '+P.tone+'%','Space '+P.space+'% | Humanize '+P.human+'% | Evolution '+P.evo+'%','GM programs are 1-based approximations. Recreate effects in your DAW.']
+let {D,B,events}=song,tempo=Math.round(B*1e6),tick=t=>Math.round(t*480/B),tracks=[],gm=[[90,92,99,49],[5,11,47,46],[39,40,90],[123,123,123],[1,15,1,81],[1,2,1,1,13,25],[15,115,1]],txt=['Aftercoherence 0.87   /   Seed '+P.id,(styles[P.style])+' · '+moods[P.mood]+' · '+song.key+' · '+clock(D)+' · '+(60/B).toFixed(3)+' BPM','Loop: '+P.loop,'Source: '+(P.custom?'Custom':'Auto'),'Chord duration (bars): '+(P.hold||(P.style?1:2)),'Original key / root: '+song.baseKey,'Transpose: '+signed(P.transpose)+' st',...(P.custom?['Input: '+P.custom,'Input transposed: '+parse(P.custom).map(c=>trans(c.name,P.transpose)).join(' | ')]:[]),'Original: '+song.original.join(' | '),'Chords: '+song.chords.join(' | '),'Master Volume: '+P.volume+'%','Acoustics: '+$('preset').value+' | Width '+P.width+'% | Reverb '+P.verb+'% | Brightness '+P.tone+'%','Space '+P.space+'% | Humanize '+P.human+'% | Evolution '+P.evo+'%','GM programs are 1-based approximations. Recreate effects in your DAW.']
 function track(title,list){
 let name=bytes(title),a=[0,255,3,name.length,...name],last=0
 function delta(t){let n=t-last,b=[n&127];while(n>>=7)b.unshift(128|n&127);a.push(...b);last=t}
