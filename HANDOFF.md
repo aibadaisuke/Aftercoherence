@@ -2,18 +2,22 @@
 
 ## 再開地点
 
-[開発ブランチ codex/v0.88.2](https://github.com/aibadaisuke/Aftercoherence/tree/codex/v0.88.2) のルートにある index.html が開発対象。次は iPhone 実機での操作性と音の確認を優先する。以下は文書更新前の照合記録。再開時には最新のブランチ先頭と公開内容を再確認する。
+[開発ブランチ codex/v0.88.2](https://github.com/aibadaisuke/Aftercoherence/tree/codex/v0.88.2) のルートにある index.html が開発対象。次は iPhone 実機での操作性と音の確認を優先する。再開時にはブランチ先頭と公開ページを再確認する。
+
+## GitHub 上の版と公開先
+
+[main の 785f20f](https://github.com/aibadaisuke/Aftercoherence/commit/785f20fbfc809a95e1c9e94f97ccaaa74ec75dde) と [開発側の 4afef9d](https://github.com/aibadaisuke/Aftercoherence/commit/4afef9d4ab1812f8a32b5412b51250e035a34641) を照合。下表の先頭3ファイルは GitHub 上で同一内容（blob 777a3f3）。
 
 | 対象 | パス | 確認した版 | 根拠 |
 |---|---|---|---|
-| [本番](https://aibadaisuke.github.io/Aftercoherence/) | main の index.html | v0.88.1 | 225d2ee で昇格 |
+| [本番](https://aibadaisuke.github.io/Aftercoherence/) | main の index.html | v0.88.2 | 785f20f で更新 |
 | [テスト公開](https://aibadaisuke.github.io/Aftercoherence/next/) | main の next/index.html | v0.88.2 | e85e8bf で反映 |
 | 開発版 | codex/v0.88.2 の index.html | v0.88.2 | 528f792 で実装 |
 | 開発ブランチ内の旧コピー | codex/v0.88.2 の next/index.html | v0.88.1 | テスト公開先と異なる |
 
-公開された両方の HTML を取得し、対応するファイルと一致することを確認済み。GitHub のブランチ閲覧 URL ではアプリは起動しない。テストには上記のテスト公開 URL を使う。
+以前の公開確認では本番が v0.88.1、テストが v0.88.2 で、それぞれ当時の HTML と一致していた。その後 main の本番用ファイルが更新された。今回の照合は GitHub 上のファイルが対象で、更新後の配信状態と他の端末の未コミット変更は未確認。
 
-[文書更新前の差分](https://github.com/aibadaisuke/Aftercoherence/compare/e85e8bfe34f88fc0cfc8d34a7df341271bd55f96...a6822dc41d67bc679a14110160c8bba60ac9d0a7) では開発側が2コミット先行、1コミット遅れ。開発側の変更は index.html と3つの Markdown。main のテスト公開コミットを含んでいない。古い next/ をコピーして巻き戻さない。開発ブランチ全体を main にマージすると本番の index.html も更新されるため、テスト公開だけのときはマージしない。
+テストには表のテスト公開 URL を使う。開発ブランチの next/ は旧版なので、main にコピーするとテスト版が巻き戻る。テスト公開時は開発側のルートの index.html を main の next/index.html に反映し、本番への反映は別に扱う。
 
 ## v0.88.2 の確認箇所
 - selectPanel がタブの選択、フォーカス順、パネル表示を同期する。layoutSettings は画面幅をまたぐときの折りたたみ状態を扱う。
