@@ -1,4 +1,4 @@
-<!doctype html><html lang="en" translate="no"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aftercoherence 0.88.1</title>
+<!doctype html><html lang="en" translate="no"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aftercoherence 0.88.2</title>
 <style>
 *{box-sizing:border-box}html{color-scheme:dark;background:#060b15}body{margin:0;color:#edf4ff;background:radial-gradient(ellipse at 8% 0%,#0b383b88,transparent 46%),radial-gradient(ellipse at 94% 9%,#42206766,transparent 45%),#070e1b;background-attachment:fixed;font:15px/1.4 system-ui,sans-serif;--a:#64f6df;--edge:#32475e;--dim:#a8b9d2}
 main{max-width:1200px;padding:0 24px 36px;margin:auto}header,.row,.head,.tools,.bar,label,.track,.item{display:flex;align-items:center;gap:12px}header{padding:24px 4px;gap:16px}h1,h2,p{margin:0}h1{font-size:clamp(23px,3vw,36px);font-weight:350;line-height:1.2}h1 b{letter-spacing:1px}small,p{font-size:13px;color:var(--dim)}header svg{width:72px;filter:drop-shadow(0 0 16px #43ffde42)}#seed{margin-left:auto;color:var(--a);font-variant-numeric:tabular-nums}section,article,details,footer,dialog{border:1px solid var(--edge);border-radius:21px;background:linear-gradient(115deg,#0c1d2cda,#141c34e8);box-shadow:inset 0 1px #ffffff08,0 9px 24px #0002;padding:22px 26px;min-width:0}
@@ -251,8 +251,8 @@ html[lang=ja] .usage[lang=en],html[lang=en] .usage[lang=ja]{display:none}
 #scope.score #plot{min-height:235px}
 .fader{flex:1;min-width:0;display:grid;gap:1px;padding-bottom:3px}
 .fader .meter{display:grid;gap:2px;pointer-events:none;mask-image:repeating-linear-gradient(to right,#000 0 4px,transparent 4px 6px);-webkit-mask-image:repeating-linear-gradient(to right,#000 0 4px,transparent 4px 6px)}
-.meter i{height:3px;display:block;background:#263851}
-.meter b{display:block;height:100%;background:linear-gradient(90deg,#7bccfc,#c3e7ff,#f8fbff);clip-path:inset(0 var(--off,100%) 0 0)}
+.meter i{height:3px;display:block;background:#243244}
+.meter b{display:block;height:100%;background:linear-gradient(90deg,#627080,#89949f 78%,#9ca6af);clip-path:inset(0 var(--off,100%) 0 0)}
 #mixer .channel{margin:11px 0}
 @media(max-width:790px){
 #scope .overlay{gap:6px}
@@ -268,7 +268,7 @@ html[lang=ja] .usage[lang=en],html[lang=en] .usage[lang=ja]{display:none}
 #scope #status{white-space:nowrap}
 #scope.compact #meta{order:4;flex-basis:100%;text-align:left}
 #scope #switcher button{padding:4px 7px}
-#scope #visual svg{display:none}
+#scope #visual svg{display:block}
 }
 @media(max-width:365px){
 .channel .fader{grid-row:2;grid-column:1/3}
@@ -309,12 +309,83 @@ output{font-weight:500}
  #expr .slider span{min-width:0;flex:0 0 97px}
 }
 @media(max-width:360px){.tools button{font-size:12px}#gen{gap:3px}#gen svg{width:14px}}
+/* Composition and transport */
+#tabs{display:none}
+#durationRow{display:flex;align-items:center;gap:10px;margin:4px 0 14px}
+#durations{flex:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+#durations button{padding:6px 0;font-size:12px;min-height:34px}
+#durations button[aria-pressed=true]{color:#f3ffff;border-color:#4edace;background:linear-gradient(120deg,#124346,#293952)}
+#stage .tools button{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;min-height:40px;padding-block:0;line-height:1;white-space:nowrap}
+#stage .tools button:before,#stage .tools button svg{margin:0}
+#sections{display:grid;align-items:stretch;grid-template-columns:repeat(5,minmax(0,1fr))}
+#sections span{min-width:0}
+footer button{white-space:nowrap}
+@media(max-width:790px){
+ #settings{margin-top:14px;--edge:#405978;--panel:#0e1e31}
+ #columns{display:contents}
+ #settings [hidden]{display:none!important}
+ #tabs{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0 5px;background:linear-gradient(#070f1e 80%,#091425);box-shadow:inset 0 -1px var(--edge)}
+ #tabs button{position:relative;display:grid;place-items:center;height:44px;min-width:0;background:none;border:0;box-shadow:none;color:#c0ccde;padding:0;font-size:clamp(11px,3.15vw,13px);font-weight:400;white-space:nowrap}
+ #tabs button span{position:relative;top:3px}
+ #tabs svg{position:absolute;width:116%;height:34px;bottom:0;left:-8%;pointer-events:none}
+ #tabs button:first-child svg{left:-4%;width:112%}
+ #tabs button:last-child svg{width:112%}
+ #tabs button[aria-selected=false] path:first-of-type{fill:#101e33}
+ #tabs button[aria-selected=false] path:last-of-type{stroke:var(--edge)}
+ #tabs button[aria-selected=true]{z-index:2;color:#55f2db;font-weight:600}
+ #tabs button[aria-selected=true] svg{height:40px;bottom:-1px}
+ #tabs button[aria-selected=true] span{top:1px}
+ #settings [role=tabpanel]{margin:0;background:var(--panel);padding:12px;border:1px solid var(--edge);border-top:0;border-radius:0 0 10px 10px;font-size:12px}
+ #columns article>.head:first-child,#soundPane>summary,#fxPane summary{display:none}
+ #fxPane details{margin:0;padding:0;border:0;background:transparent}
+ #fxPane details+details{border-top:1px solid #32465e;margin-top:16px}
+ #fxPane .grid{margin-top:4px}
+ #durationRow{align-items:flex-start;margin-top:0}
+ #durationLabel{line-height:36px}
+ #durations{grid-template-columns:repeat(3,1fr);gap:6px}
+ #durations button{min-height:36px}
+ #settings #mixer .channel{margin:6px 0}
+ #mixer output,#mixer .channel button{font-size:12px}
+ footer{display:grid;grid-template-columns:1fr .92fr .92fr 1.17fr;padding:9px;gap:6px}
+ footer button{padding:0 2px;font-size:12px;min-height:40px}
+}
+@media(max-height:520px) and (orientation:landscape){#stage .tools button{height:36px;min-height:36px}}
+@media(max-width:790px){
+ #tabs button{transition:color .14s}
+ #tabs button[aria-selected=false] svg{border-bottom:1px solid var(--edge)}
+ #tabs button[aria-selected=true] path:last-of-type{stroke-width:1.4}
+ #tabs button[aria-selected=true] path:first-of-type{filter:brightness(1.03)}
+ #stage header{padding-block:11px}
+ #stage section{padding:9px}
+ #scope.compact .overlay{padding:3px 6px}
+ #scope.compact #meta{display:none}
+ #stage .tools{margin:8px 0;gap:6px}
+ #stage .row{margin:4px 0 0}
+ #settings{margin-top:9px}
+ #legend{margin:0;min-height:27px;padding:1px;font-size:11px}
+ #mixer .slider{margin:4px 0}
+ #settings #mixer .channel{margin:4px 0}
+ #mixer .fader{gap:0}
+ #mixer .fader input{height:24px}
+ #mixer .meter{gap:2px}
+ #mixer .meter i{height:2px}
+ #clearSolo{color:#b9c9ff}
+}
+@media(max-width:790px) and (min-height:720px){
+ main:not(.listening) #stage{position:sticky;top:0;z-index:6;background:#071222}
+ main:not(.listening) #tabs{top:var(--player-height,0px)}
+ main:not(.listening) #settings{scroll-margin-top:var(--player-height,0px)}
+ main:not(.listening) :is(input,select,textarea,button){scroll-margin-top:calc(var(--player-height,0px) + 46px)}
+}
 </style>
-<main class="listening"><div id="stage"><header><svg viewBox="0 0 84 78"><defs><linearGradient id="l" x2=".35" y2="1"><stop stop-color="#acfff0"/><stop offset=".55" stop-color="#0ae0bf"/><stop offset="1" stop-color="#419cd5"/></linearGradient><linearGradient id="r"><stop stop-color="#48cae4"/><stop offset="1" stop-color="#b08df6"/></linearGradient></defs><path d="M45 10L12 58Q6 69 22 67" fill="none" stroke="url(#l)" stroke-width="17" stroke-linecap="round"/><path d="M10 61Q14 65 25 61L57 52Q75 48 81 65Q84 79 69 75Q66 68 57 69L24 76Q9 78 10 61" fill="url(#r)"/></svg><div><h1><b>After</b>coherence</h1><small>Cinematic Ambient Generator · v0.88.1</small></div><button id="lang" aria-label="Language">JP</button></header>
+<main class="listening"><div id="stage"><header><svg viewBox="0 0 84 78"><defs><linearGradient id="l" x2=".35" y2="1"><stop stop-color="#acfff0"/><stop offset=".55" stop-color="#0ae0bf"/><stop offset="1" stop-color="#419cd5"/></linearGradient><linearGradient id="r"><stop stop-color="#48cae4"/><stop offset="1" stop-color="#b08df6"/></linearGradient></defs><path d="M45 10L12 58Q6 69 22 67" fill="none" stroke="url(#l)" stroke-width="17" stroke-linecap="round"/><path d="M10 61Q14 65 25 61L57 52Q75 48 81 65Q84 79 69 75Q66 68 57 69L24 76Q9 78 10 61" fill="url(#r)"/></svg><div><h1><b>After</b>coherence</h1><small>Cinematic Ambient Generator · v0.88.2</small></div><button id="lang" aria-label="Language">JP</button></header>
 <section><div id="scope"><div id="plot"><canvas id="viz" aria-hidden="true"></canvas></div><div class="head overlay"><span id="status" class="pill"></span><span class="pill" id="meta"></span><div id="switcher"><button id="wave" aria-controls="viz">Waveform</button><button id="seq" aria-controls="viz">Sequence</button></div><button id="visual" aria-controls="viz"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-linecap="round" stroke-width="2" fill="none"><path d="M2 8v4M6 4v12M10 2v16M14 6v8M18 8v4"/></svg><span id="vizLabel">Visualizer</span></button></div></div>
 <div class="tools"><button class="blue" id="play">Play</button><button id="stop">Stop</button><button id="loop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11V9a3 3 0 013-3h14m-4-4 4 4-4 4m5 3v2a3 3 0 01-3 3H4m4 4-4-4 4-4"/></svg>Loop</button><button class="violet" id="gen"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 10a8.7 8.7 0 1 0 0 4M20.5 4v6h-6"/></svg>Retake</button><div id="seed"><span class="seedText">Seed ID　</span><span id="seedNumber"></span></div></div>
 <div class="bar" id="sections"></div><div class="row"><span id="clock">0:00</span><input type="range" id="seek" aria-label="Playback position" value="0" min="0" step=".01"><span id="end"></span></div></section></div>
-<div class="grid"><article><div class="head"><h2>Composition</h2></div><div id="basic"></div><small>Mood</small><div class="choices" id="moods"></div><div id="timing"></div><small id="mobileID"></small><hr><h2>Harmony</h2>
+<div id="settings">
+<div id="tabs" role="tablist"></div>
+<div class="grid" id="columns"><article id="composePane"><div class="head"><h2>Composition</h2></div>
+<div id="durationRow"><span id="durationLabel">Length</span><div id="durations" role="group" aria-labelledby="durationLabel"></div></div><div id="basic"></div><small>Mood</small><div class="choices" id="moods"></div><div id="timing"></div><small id="mobileID"></small><hr><h2>Harmony</h2>
 <div class="head"><label for="hold">Chord duration</label><select id="hold"><option value="0">Auto</option><option value="1">1 bar</option><option value="2">2 bars</option><option value="4">4 bars</option><option value="8">8 bars</option></select></div>
 <div class="choices"><button id="auto">Auto</button><button id="custom">Custom</button></div>
 <div id="edit" hidden><label for="chords">Original chords</label>
@@ -323,12 +394,13 @@ output{font-weight:500}
 <div class="actions"><button id="use">Use current</button><button id="clear">Clear</button><button class="blue" id="apply">Apply</button></div></div>
 <div class="head"><small>Transpose</small><output id="st"></output></div>
 <div id="steps"></div><p id="key"></p>
-</article><article><div class="head"><h2>Mixer</h2><small>Live levels</small></div><div id="mixer"></div></article></div>
-<details><summary>Instruments &amp; locks</summary><p>Auto picks a new sound on each take. Marimba and guitar are available by manual selection only. Lock keeps a part and its sound across takes. A locked pitched part also keeps the harmony. Global edits still apply.</p><div id="voices"></div></details>
-<details id="pianoPanel"><summary>Piano · Arpeggios</summary>
+</article><article id="mixPane"><div class="head"><h2>Mixer</h2><small>Live levels</small></div><div id="mixer"></div></article></div>
+<details id="soundPane"><summary>Instruments &amp; locks</summary><p>Auto picks a new sound on each take. Marimba and guitar are available by manual selection only. Lock keeps a part and its sound across takes. A locked pitched part also keeps the harmony. Global edits still apply.</p><div id="voices"></div></details>
+<div id="fxPane"><details id="pianoPanel"><summary>Piano · Arpeggios</summary>
 <div class="grid" id="pianoBlock"><div><label id="arpVoice">Sound<select id="arpChoice" aria-label="Arpeggio sound"></select></label><p>Soft upper-register phrases occasionally speed up or slow down independently of the beat. Increase Occurrence for more frequent phrases.</p><div id="pianoParams"></div><p id="phraseInfo"></p></div><div id="pianoTone"></div></div></details>
 <details><summary>Expression &amp; effects</summary><div class="grid"><div id="expr"><h2>Performance</h2></div><div id="fx"><h2>Sound</h2></div></div></details>
-<footer><button id="hist">History</button><button id="load">Load</button><button id="save">Save</button><button class="violet" id="export">↑　Export</button></footer>
+</div></div>
+<footer><button id="hist">History</button><button id="load">Load</button><button id="save">Save</button><button class="violet" id="export">Export</button></footer>
 <div class="usage" lang="ja"><h2 id="usage-ja">生成された音楽の利用について</h2><div role="region" aria-labelledby="usage-ja" tabindex="0">
 <p>Aftercoherenceは、音楽理論と確率的アルゴリズムに基づく自動作曲アプリです。</p>
 <p>Aftercoherenceは、音楽を生成して聴くことを楽しんだり、創作のためのアイデアや素材を得たりすることを目的とした、実験的な音楽生成ツールです。</p>
@@ -363,16 +435,24 @@ const autoCount=names.map((list,i)=>i===5?4:list.length)
 function arpLabel(z){return z===4?'Marimba':z===5?'Guitar':'Piano'}
 const levels=[40,65,50,10,24,30,18]
 const audible=(p,i)=>p.solo.includes(true)?p.solo[i]:!p.mute[i]
-let P={version:4,mute:each(i=>i===6),solo:each(()=>false),transpose:0,custom:"",hold:0,appVersion:'0.88.1',id:random(),mood:0,loop:false,sounds:each(()=>0),guide:null,locks:each(()=>false)},song,historyList=[],stars=[],timer
+let P={version:4,mute:each(i=>i===6),solo:each(()=>false),transpose:0,custom:"",hold:0,appVersion:'0.88.2',id:random(),mood:0,loop:true,sounds:each(()=>0),guide:null,locks:each(()=>false)},song,historyList=[],stars=[],timer
 P.seeds=each(i=>P.id+i);P.harmony=P.id
 const controls={},liveKeys=new Set(),presets=[[39,26,72,65,31],[16,12,43,80,20],[58,33,86,56,42],[74,46,97,42,52]]
 function note(s){$('notice').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('notice').textContent='',3500)}
 function select(id,label,opts,value=0){controls[id]=[0,opts.length-1];P[id]=value;return '<label>'+label+'<select id="'+id+'">'+opts.map(s=>'<option>'+s+'</option>').join('')+'</select></label>'}
 function slide(id,label,value,min=0,max=100,unit='%',live=false){controls[id]=[min,max,unit];if(live)liveKeys.add(id);P[id]=value;return '<label class="slider"><span>'+label+'</span><input type="range" min="'+min+'" max="'+max+'" id="'+id+'"><output id="'+id+'out"></output></label>'}
 const pair=(a,b)=>'<div class="pair">'+a+b+'</div>',lengths=[30,60,120,180,300,360]
+P.length=3
+const durationButtons=lengths.map((seconds,index)=>{
+ const button=document.createElement('button')
+ button.textContent=clock(seconds)
+ button.onclick=()=>{if(P.length!==index){P.length=index;rebuild()}}
+ $('durations').append(button)
+ return button
+})
 $('basic').innerHTML=pair(select('style','Style',styles),select('form','Structure',['Arc','Two waves','Gradual','Still']))
 $('moods').innerHTML=moods.map(m=>'<button>'+m+'</button>').join('')
-$('timing').innerHTML=slide('bpm','Tempo',68,45,100,' BPM')+select('length','Length',lengths.map(clock),1)+select('preset','Acoustics',['Ambient','Studio','Hall','Deep Space','Custom'])
+$('timing').innerHTML=slide('bpm','Tempo',68,45,100,' BPM')+select('preset','Acoustics',['Ambient','Studio','Hall','Deep Space','Custom'])
 $('mixer').innerHTML=slide('volume','Master',100,0,100,'%',true)+'<div id="legend"><span>M · Mute　 S · Solo</span><button id="clearSolo" hidden>Clear solo</button></div>'+displayOrder.map(i=>
  '<div class="channel" id="ch'+i+'"><button class="mute" id="mute'+i+'">M</button><button class="solo" id="solo'+i+'">S</button>'+
  slide('v'+i,parts[i],levels[i],0,100,'%',true).replace('<label class="slider">','<label for="v'+i+'" class="slider">')+'</div>').join('')+'<hr>'+slide('verb','Reverb',39,0,100,'%',true)+slide('delay','Melody delay',26,0,100,'%',true)+slide('width','Width',72,0,100,'%',true)
@@ -474,6 +554,7 @@ each(i=>{
 $('clearSolo').onclick=()=>{P.solo.fill(false);updateMix()}
 $('voices').insertAdjacentHTML('beforeend','<p>Preview uses the master level and ignores track mute and solo.</p>')
 function sync(){
+ durationButtons.forEach((button,index)=>pressed(button,P.length===index))
  $('form').options[3].hidden=P.style!==2
  $('form').options[3].disabled=P.style!==2;indicators();showHarmony()
 for(let [k,a] of Object.entries(controls)){let e=$(k);if(a.length===3){e.value=P[k];paint(e);$(k+'out').textContent=P[k]+a[2]}else e.selectedIndex=P[k]}
@@ -1125,7 +1206,7 @@ if(offset>=song.D)offset=0
 $('end').textContent=clock(song.D);$('seek').max=song.D
 $('meta').textContent=moods[P.mood]+' / '+ +(60/song.B).toFixed(2)+' BPM / '+clock(song.D)
 $('key').textContent=song.key+'　·　'+song.chords.join(' → ')+(P.loop?'　·　Tempo fitted to loop':'')
-$('sections').innerHTML=[phases,['Intro','Peak','Drift','Peak','Outro'],['Intro','Build','Rise','Peak','Outro'],['Still']][P.form].map(n=>'<span>'+n+'</span>').join('')
+$('sections').innerHTML=[phases,['Intro','Peak','Drift','Peak','Outro'],['Intro','Build','Rise','Peak','Outro'],['','','Still','','']][P.form].map(n=>'<span>'+n+'</span>').join('')
 if(playing)play();else updateTransport()
 }
 $('play').onclick=()=>active?halt(false):play()
@@ -1137,8 +1218,8 @@ $('seek').onchange=e=>{dragging=false;let on=!!active;halt();offset=Math.min(son
 const bins=new Uint8Array(1024),samples=new Uint8Array(2048),canvas=$('viz'),c=canvas.getContext('2d')
 let last=-100,raf=0
 function updateTransport(){
- const t=position()%song.D,index=P.form===3?0:Math.floor(t/song.D*5),list=$('sections').children
- const status=active?(ja?'再生中 · ':'Playing · ')+list[index].textContent:offset?(ja?'一時停止中':'Paused'):(ja?'待機中':'Ready')
+ const t=position()%song.D,index=Math.min(4,Math.floor(t/song.D*5)),list=$('sections').children
+ const status=active?(ja?'再生中 · ':'Playing · ')+(P.form===3?'Still':list[index].textContent):offset?(ja?'一時停止中':'Paused'):(ja?'待機中':'Ready')
  if($('status').textContent!==status){$('status').textContent=status;$('status').classList.toggle('live',!!active)}
  for(let i=0;i<list.length;i++)list[i].classList.toggle('current',!!(active||offset)&&i===index)
  if(!dragging&&Math.abs(+$('seek').value-t)>.004){$('seek').value=t;paint($('seek'))}
@@ -1479,10 +1560,10 @@ function migrate(p){
  if(![p.seeds,p.sounds,p.locks].every(a=>Array.isArray(a)&&a.length===5))return null
  return migrate({...p,version:2,guide:null,seeds:[...p.seeds,p.id+5],sounds:[...p.sounds,0],locks:[...p.locks,false],voice5:0,v5:0,occ:45,phrase:0,pDelay:17,pTime:1})
 }
-function valid(p){return p&&(p.form!==3||p.style===2)&&p.version===4&&[p.mute,p.solo].every(a=>Array.isArray(a)&&a.length===7&&a.every(v=>typeof v==="boolean"))&&Number.isInteger(p.transpose)&&Math.abs(p.transpose)<=3&&[0,1,2,4,8].includes(p.hold)&&typeof p.custom==="string"&&(!p.custom||good(p.custom))&&(p.guide===null||Number.isSafeInteger(p.guide))&&[p.id,p.harmony].every(Number.isSafeInteger)&&typeof p.loop==='boolean'&&Number.isInteger(p.mood)&&!!moods[p.mood]&&[p.seeds,p.sounds,p.locks].every(a=>Array.isArray(a)&&a.length===7)&&p.seeds.every(Number.isSafeInteger)&&p.locks.every(v=>typeof v==='boolean')&&p.sounds.every((v,i)=>Number.isInteger(v)&&!!names[i][v])&&Object.entries(controls).every(([k,[a,b]])=>Number.isInteger(p[k])&&p[k]>=a&&p[k]<=b)}
+function valid(p){return p&&Number.isInteger(p.length)&&p.length>=0&&p.length<lengths.length&&(p.form!==3||p.style===2)&&p.version===4&&[p.mute,p.solo].every(a=>Array.isArray(a)&&a.length===7&&a.every(v=>typeof v==="boolean"))&&Number.isInteger(p.transpose)&&Math.abs(p.transpose)<=3&&[0,1,2,4,8].includes(p.hold)&&typeof p.custom==="string"&&(!p.custom||good(p.custom))&&(p.guide===null||Number.isSafeInteger(p.guide))&&[p.id,p.harmony].every(Number.isSafeInteger)&&typeof p.loop==='boolean'&&Number.isInteger(p.mood)&&!!moods[p.mood]&&[p.seeds,p.sounds,p.locks].every(a=>Array.isArray(a)&&a.length===7)&&p.seeds.every(Number.isSafeInteger)&&p.locks.every(v=>typeof v==='boolean')&&p.sounds.every((v,i)=>Number.isInteger(v)&&!!names[i][v])&&Object.entries(controls).every(([k,[a,b]])=>Number.isInteger(p[k])&&p[k]>=a&&p[k]<=b)}
 try{let lib=JSON.parse(localStorage.getItem('ac86')||localStorage.getItem('ac85')||localStorage.getItem('lumina2')||localStorage.getItem('lumina1'));if(lib){historyList=lib.historyList.map(migrate).filter(valid);stars=lib.stars.map(migrate).filter(valid)}}catch{}
 function keep(){historyList=[copy(P),...historyList.filter(x=>x.id!==P.id)].slice(0,20);persist()}
-function restore(p){let legacy=p?.version===1;p=migrate(p);if(!valid(p))return note('Invalid Aftercoherence project.');keep();dirty=false;P=copy(p);P.appVersion='0.88.1';rebuild(true);$('dlg').close();if(legacy)note('Legacy project loaded. Piano starts muted.' )}
+function restore(p){let legacy=p?.version===1;p=migrate(p);if(!valid(p))return note('Invalid Aftercoherence project.');keep();dirty=false;P=copy(p);P.appVersion='0.88.2';rebuild(true);$('dlg').close();if(legacy)note('Legacy project loaded. Piano starts muted.' )}
 $('gen').onclick=()=>{
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
  const icon=$('gen').querySelector('svg')
@@ -1548,14 +1629,14 @@ function fileStem(){
 function download(data,ext,type){
 let a=document.createElement('a');a.href=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type}));a.download=fileStem()+'.'+ext;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),120000)
 }
-$('save').onclick=()=>{keep();download(JSON.stringify({...P,appVersion:"0.88.1"}),'json','application/json')}
+$('save').onclick=()=>{keep();download(JSON.stringify({...P,appVersion:"0.88.2"}),'json','application/json')}
 $('load').onclick=()=>$('file').click()
 $('file').onchange=async e=>{try{let f=e.target.files[0];if(!f)return;if(f.size>100000)throw Error();restore(JSON.parse(await f.text()))}catch{note('Cannot open project. Choose a Aftercoherence JSON file.')}finally{e.target.value=''}}
 $('arpVoice').remove()
 rebuild();setVisualizer(visualOn);switchView(sequence);updateTransport()
 const bytes=s=>Array.from(new TextEncoder().encode(s)),be=n=>[n>>>24,n>>>16&255,n>>>8&255,n&255],le=n=>be(n).reverse(),short=n=>le(n).slice(0,2)
 function midi(){
-let {D,B,events}=song,tempo=Math.round(B*1e6),tick=t=>Math.round(t*480/B),tracks=[],gm=[[90,92,99,49],[5,11,47,46],[39,40,90],[123,123,123],[1,15,1,81],[1,2,1,1,13,25],[15,115,1]],txt=['Aftercoherence 0.88.1   /   Seed '+P.id,(styles[P.style])+' · '+moods[P.mood]+' · '+song.key+' · '+clock(D)+' · '+(60/B).toFixed(3)+' BPM','Loop: '+P.loop,'Source: '+(P.custom?'Custom':'Auto'),'Chord duration (bars): '+(P.hold||(P.style===2?8:P.style?1:2)),'Original key / root: '+song.baseKey,'Transpose: '+signed(P.transpose)+' st',...(P.custom?['Input: '+P.custom,'Input transposed: '+parse(P.custom).map(c=>trans(c.name,P.transpose)).join(' | ')]:[]),'Original: '+song.original.join(' | '),'Chords: '+song.chords.join(' | '),'Master Volume: '+P.volume+'%','Acoustics: '+$('preset').value+' | Width '+P.width+'% | Reverb '+P.verb+'% | Brightness '+P.tone+'%','Phrase Spacing '+P.space+'% | Humanize '+P.human+'% | Evolution '+P.evo+'%','GM programs are 1-based approximations. Recreate effects in your DAW.']
+let {D,B,events}=song,tempo=Math.round(B*1e6),tick=t=>Math.round(t*480/B),tracks=[],gm=[[90,92,99,49],[5,11,47,46],[39,40,90],[123,123,123],[1,15,1,81],[1,2,1,1,13,25],[15,115,1]],txt=['Aftercoherence 0.88.2   /   Seed '+P.id,(styles[P.style])+' · '+moods[P.mood]+' · '+song.key+' · '+clock(D)+' · '+(60/B).toFixed(3)+' BPM','Loop: '+P.loop,'Source: '+(P.custom?'Custom':'Auto'),'Chord duration (bars): '+(P.hold||(P.style===2?8:P.style?1:2)),'Original key / root: '+song.baseKey,'Transpose: '+signed(P.transpose)+' st',...(P.custom?['Input: '+P.custom,'Input transposed: '+parse(P.custom).map(c=>trans(c.name,P.transpose)).join(' | ')]:[]),'Original: '+song.original.join(' | '),'Chords: '+song.chords.join(' | '),'Master Volume: '+P.volume+'%','Acoustics: '+$('preset').value+' | Width '+P.width+'% | Reverb '+P.verb+'% | Brightness '+P.tone+'%','Phrase Spacing '+P.space+'% | Humanize '+P.human+'% | Evolution '+P.evo+'%','GM programs are 1-based approximations. Recreate effects in your DAW.']
 function track(title,list){
 let name=bytes(title),a=[0,255,3,name.length,...name],last=0
 function delta(t){let n=t-last,b=[n&127];while(n>>=7)b.unshift(128|n&127);a.push(...b);last=t}
@@ -1673,7 +1754,7 @@ Composition:'作曲設定',Style:'作風',Structure:'構成',Mood:'気分',Calm:
 Mixer:'ミキサー','Live levels':'再生中も調整可能','Instruments & locks':'音色とパート固定',Lock:'固定',Locked:'固定中',
 'Auto picks a new sound on each take. Marimba and guitar are available by manual selection only. Lock keeps a part and its sound across takes. A locked pitched part also keeps the harmony. Global edits still apply.':'Auto はテイクごとに音色を変更します。マリンバとギターは手動で選べます。固定すると演奏と音色を保持します。コード入力や移調は全体に反映されます。',
 'Soft upper-register phrases occasionally speed up or slow down independently of the beat. Increase Occurrence for more frequent phrases.':'高音域の短いフレーズに、時折テンポの揺らぎを加えます。出現頻度を上げるとフレーズが増えます。',Occurrence:'出現頻度','Phrase length':'フレーズ長','Echo time':'エコー間隔','Expression & effects':'演奏とエフェクト',Performance:'演奏',Sound:'音響','Higher Phrase Spacing leaves longer gaps between phrases.':'値を上げるとフレーズの間隔が広がります。','Evolution slowly shifts the tone as the arrangement develops.':'Evolution は曲の展開に合わせて音色をゆっくり変化させます。','LFO cycle':'LFO周期','Echo mode':'エコー方式',
-'Melodic Density':'旋律の密度','Rhythmic Density':'リズムの密度','Phrase Spacing':'フレーズの間隔',Humanize:'ゆらぎ',History:'履歴',Load:'読込',Save:'保存','↑　Export':'↑　書き出し',Export:'書き出し','↓ Export WAV':'↓ WAVを生成','✓ Download WAV':'✓ WAVを保存','MIDI only':'MIDIのみ','TXT only':'TXTのみ','Take History':'テイク履歴','Restore a snapshot. Recent takes are kept for up to 20 generations.':'保存した状態に戻せます。履歴は直近20件です。',Favorites:'お気に入り',Recent:'最近のテイク',Remove:'削除','No takes yet.':'まだありません。','Snapshot saved to favorites':'お気に入りに保存しました','Removed from favorites':'お気に入りから削除しました','Multitrack MIDI (Format 1) with a sound guide. Silent tracks omit notes. Texture uses guide notes.':'マルチトラックMIDI（Format 1）と音色メモ。消音中のパートはノートを省きます。Texture はガイド音です。','Seamless loop enabled.':'シームレスループ有効','Standard ending with fade-out.':'曲末はフェードアウトします。','Keep this tab open until rendering finishes.':'生成が終わるまでタブを開いたままにしてください。','Rendering failed. Free up memory or try a shorter length.':'生成に失敗しました。メモリを空けるか、曲を短くしてください。','No phrases · Increase Occurrence to add piano.':'フレーズなし。出現頻度を上げてください。'
+'Melodic Density':'旋律の密度','Rhythmic Density':'リズムの密度','Phrase Spacing':'フレーズの間隔',Humanize:'ゆらぎ',Compose:'作曲',Sounds:'音色','Play & FX':'演奏・FX',History:'履歴',Load:'読込',Save:'保存',Export:'書き出し','↓ Export WAV':'↓ WAVを生成','✓ Download WAV':'✓ WAVを保存','MIDI only':'MIDIのみ','TXT only':'TXTのみ','Take History':'テイク履歴','Restore a snapshot. Recent takes are kept for up to 20 generations.':'保存した状態に戻せます。履歴は直近20件です。',Favorites:'お気に入り',Recent:'最近のテイク',Remove:'削除','No takes yet.':'まだありません。','Snapshot saved to favorites':'お気に入りに保存しました','Removed from favorites':'お気に入りから削除しました','Multitrack MIDI (Format 1) with a sound guide. Silent tracks omit notes. Texture uses guide notes.':'マルチトラックMIDI（Format 1）と音色メモ。消音中のパートはノートを省きます。Texture はガイド音です。','Seamless loop enabled.':'シームレスループ有効','Standard ending with fade-out.':'曲末はフェードアウトします。','Keep this tab open until rendering finishes.':'生成が終わるまでタブを開いたままにしてください。','Rendering failed. Free up memory or try a shorter length.':'生成に失敗しました。メモリを空けるか、曲を短くしてください。','No phrases · Increase Occurrence to add piano.':'フレーズなし。出現頻度を上げてください。'
 }
 var ja=navigator.language.startsWith('ja')
 try{ja=(localStorage.getItem('acLang')||(ja?'ja':'en'))==='ja'}catch{}
@@ -1694,6 +1775,62 @@ function language(){
  localize(document.querySelector('main'))
 }
 $('lang').onclick=()=>{ja=!ja;try{localStorage.setItem('acLang',ja?'ja':'en')}catch{}language()}
+// The same controls remain mounted when switching between mobile and desktop.
+const smallScreen=matchMedia('(max-width:790px)')
+const panels=['composePane','mixPane','soundPane','fxPane'].map($)
+const disclosures=[...$('settings').querySelectorAll('details')]
+let desktopOpen=[],selectedPanel=0
+const tabs=['Compose','Mixer','Sounds','Play & FX'].map((name,i)=>{
+ const button=document.createElement('button')
+ button.id='tab'+i
+ button.setAttribute('role','tab')
+ button.setAttribute('aria-controls',panels[i].id)
+ const curve='M0 39 C16 39 12 2 30 2 H70 C88 2 84 39 100 39'
+ button.innerHTML='<svg aria-hidden="true" viewBox="0 0 100 40" preserveAspectRatio="none"><defs>'+
+ '<linearGradient id="rim'+i+'"><stop stop-color="#28c8c6"/><stop offset=".4" stop-color="#81e9e1"/><stop offset="1" stop-color="#9375e8"/></linearGradient>'+
+ '<linearGradient id="glass'+i+'" x2="0" y2="1"><stop stop-color="#224455"/><stop offset=".58" stop-color="#112437"/><stop offset="1" stop-color="#0e1e31"/></linearGradient></defs>'+
+ '<path d="'+curve+' V40 H0Z" fill="url(#glass'+i+')"/><path d="'+curve+'" fill="none" stroke="url(#rim'+i+')" vector-effect="non-scaling-stroke"/></svg><span>'+name+'</span>'
+ button.onclick=()=>selectPanel(i,true)
+ button.onkeydown=e=>{
+  const dest={ArrowRight:(i+1)%4,ArrowLeft:(i+3)%4,Home:0,End:3}[e.key]
+  if(typeof dest==='number'){e.preventDefault();selectPanel(dest,true);tabs[dest].focus({preventScroll:true})}
+ }
+ $('tabs').append(button)
+ return button
+})
+function selectPanel(index,scroll=false){
+ selectedPanel=index
+ const compact=smallScreen.matches
+ panels.forEach((panel,i)=>{
+  const selected=i===index
+  panel.hidden=compact&&!selected
+  tabs[i].setAttribute('aria-selected',String(selected))
+  tabs[i].tabIndex=selected?0:-1
+  if(compact){
+   panel.setAttribute('role','tabpanel')
+   panel.setAttribute('aria-labelledby',tabs[i].id)
+  }else{
+   panel.removeAttribute('role')
+   panel.removeAttribute('aria-labelledby')
+  }
+ })
+ if(scroll&&$('settings').getBoundingClientRect().top<$('tabs').getBoundingClientRect().top-1)$('settings').scrollIntoView({block:'start'})
+}
+function layoutSettings(){
+ if(smallScreen.matches){
+  desktopOpen=disclosures.map(d=>d.open)
+  disclosures.forEach(d=>d.open=true)
+ }else if(desktopOpen.length)disclosures.forEach((d,i)=>d.open=desktopOpen[i])
+ selectPanel(selectedPanel)
+}
+smallScreen.addEventListener('change',layoutSettings)
+layoutSettings()
+const playerSizer=new ResizeObserver(()=>{
+ const h=$('stage').offsetHeight
+ $('settings').style.setProperty('--player-height',h+'px')
+})
+playerSizer.observe($('stage'))
+
 language()
 new MutationObserver(ms=>{for(const m of ms)for(const el of m.addedNodes)localize(el)}).observe(document.querySelector('main'),{childList:true,subtree:true})
 </script></html>
